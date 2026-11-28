@@ -13,6 +13,7 @@ import Contact from "@/components/contact/Contact";
 import Footer from "@/components/footer/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export default function Home() {
   const { dir } = useLanguage();
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <SmoothScroll>
       <CursorSpotlight />
+      <ScrollProgress />
       <main className="relative" dir={dir}>
         <Navigation />
         <Hero />
