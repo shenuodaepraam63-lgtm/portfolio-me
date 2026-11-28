@@ -28,11 +28,13 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/30 overflow-hidden hover:border-[var(--electric-blue)]/40 transition-all duration-500"
+              whileHover={{ y: -8, rotateX: 2, rotateY: i % 2 === 0 ? -2 : 2 }}
+              style={{ transformPerspective: 1100 }}
+              className="project-card group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/30 transition-all duration-500"
             >
               {/* Image placeholder */}
-              <div className="aspect-video bg-gradient-to-br from-[var(--deep-navy)] to-[var(--bg-secondary)] relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
+              <div className="project-media relative aspect-video overflow-hidden bg-gradient-to-br from-[var(--deep-navy)] to-[var(--bg-secondary)]">
+                <div className="project-media-content absolute inset-0 flex items-center justify-center">
                   <Code2 className="w-16 h-16 text-[var(--text-muted)]/30" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent opacity-60" />
