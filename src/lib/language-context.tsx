@@ -1,12 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { translations, Locale, TranslationKeys } from "@/data/translations";
+import { translations, Locale } from "@/data/translations";
+
+type Translation = typeof translations.en;
 
 interface LanguageContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: TranslationKeys;
+  t: Translation;
   dir: "ltr" | "rtl";
 }
 
@@ -37,7 +39,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value: LanguageContextType = {
     locale,
     setLocale,
-    t: translations[locale],
+    t: translations[locale] as Translation,
     dir: locale === "ar" ? "rtl" : "ltr",
   };
 
