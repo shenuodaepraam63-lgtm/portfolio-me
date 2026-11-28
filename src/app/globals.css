@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --bg-primary: #070912;
+  --bg-secondary: #0B1020;
+  --surface: #111827;
+  --deep-navy: #101A35;
+  
+  --electric-blue: #2563FF;
+  --bright-cyan: #38BDF8;
+  --neon-violet: #8B5CF6;
+  --purple-accent: #A855F7;
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #A7B0C0;
+  --text-muted: #64748B;
+  
+  --border: rgba(148, 163, 184, 0.15);
+  
+  --gradient-primary: linear-gradient(135deg, #2563FF 0%, #7C3AED 50%, #C026D3 100%);
+  --gradient-blue-violet: linear-gradient(135deg, #2563FF, #8B5CF6);
+  
+  /* Fonts */
+  --font-english: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-deep-navy: var(--deep-navy);
+  --color-electric-blue: var(--electric-blue);
+  --color-bright-cyan: var(--bright-cyan);
+  --color-neon-violet: var(--neon-violet);
+  --color-purple-accent: var(--purple-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  
+  --font-sans: var(--font-english);
+  --font-arabic: var(--font-arabic);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-english);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-violet);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-blue);
+}
+
+/* Selection */
+::selection {
+  background: rgba(37, 99, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility classes */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glow-blue {
+  box-shadow: 0 0 40px rgba(37, 99, 255, 0.3);
+}
+
+.glow-violet {
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+}
