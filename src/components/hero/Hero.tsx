@@ -144,7 +144,7 @@ export default function Hero() {
               {/* Glow behind portrait */}
               <div className="absolute inset-0 bg-gradient-to-br from-[var(--electric-blue)]/30 via-transparent to-[var(--neon-violet)]/30 rounded-3xl blur-2xl scale-105" />
               
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[var(--border)]">
+              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src="/images/portraits/hero-portrait.png"
                   alt="SHENUODA EPRAAM"
@@ -152,6 +152,10 @@ export default function Hero() {
                   priority
                   className="object-cover object-top"
                   sizes="(max-width: 768px) 100vw, 50vw"
+                  onError={(e) => {
+                    // Fallback if image is missing
+                    e.currentTarget.style.display = "none";
+                  }}
                 />
                 {/* Gradient overlay at bottom */}
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[var(--bg-primary)] to-transparent" />
