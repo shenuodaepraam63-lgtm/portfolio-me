@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   /* Brand Colors */
@@ -24,24 +26,6 @@
   /* Fonts */
   --font-english: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-}
-
-@theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-surface: var(--surface);
-  --color-deep-navy: var(--deep-navy);
-  --color-electric-blue: var(--electric-blue);
-  --color-bright-cyan: var(--bright-cyan);
-  --color-neon-violet: var(--neon-violet);
-  --color-purple-accent: var(--purple-accent);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-border: var(--border);
-  
-  --font-sans: var(--font-english);
-  --font-arabic: var(--font-arabic);
 }
 
 html {
