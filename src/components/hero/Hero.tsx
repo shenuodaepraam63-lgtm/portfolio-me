@@ -145,7 +145,7 @@ export default function Hero() {
 
               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
-                  src="/images/portraits/hero-portrait.png"
+                  src="https://res.cloudinary.com/lgrwlo5e/image/upload/v1795893284/portfolio/portfolio/hero-portrait.jpg"
                   alt="SHENUODA EPRAAM"
                   fill
                   priority
