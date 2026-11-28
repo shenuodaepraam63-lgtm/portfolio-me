@@ -19,11 +19,19 @@
   --gradient-blue-violet: linear-gradient(135deg, #2563ff, #8b5cf6);
   --font-english: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+  --cursor-opacity: 0;
 }
 
 html { scroll-behavior: smooth; }
 html[dir="rtl"] { font-family: var(--font-arabic); }
 body { background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-english); overflow-x: hidden; }
+.cursor-spotlight { position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: var(--cursor-opacity); transition: opacity .35s ease; background: radial-gradient(360px circle at var(--cursor-x) var(--cursor-y), rgba(79,220,255,.085), transparent 62%); mix-blend-mode: screen; }
+.projects-section { background: radial-gradient(circle at 70% 45%, rgba(37,99,255,.08), transparent 28%), linear-gradient(180deg, transparent, rgba(7,11,20,.45), transparent); }
+.projects-sticky { perspective: 1200px; }
+.projects-track { transform-style: preserve-3d; }
+.mask-heading { will-change: transform, clip-path; }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-secondary); }
 ::-webkit-scrollbar-thumb { background: linear-gradient(var(--electric-blue), var(--neon-violet)); border-radius: 4px; }
@@ -91,4 +99,11 @@ body { background: var(--bg-primary); color: var(--text-primary); font-family: v
   .chip-top { right: 1%; top: 8%; }
   .chip-bottom { right: 0; bottom: 16%; }
   .tech-dot { width: 25px; height: 25px; }
+}
+@media (max-width: 767px) {
+  .projects-section { min-height: auto; padding-bottom: 6rem; }
+  .projects-sticky { position: relative; min-height: auto; overflow: visible; }
+  .projects-track { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 1rem; scrollbar-width: none; }
+  .projects-track::-webkit-scrollbar { display: none; }
+  .projects-track .project-card { width: min(84vw, 430px); }
 }

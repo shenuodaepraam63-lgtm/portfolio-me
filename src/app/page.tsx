@@ -11,22 +11,27 @@ import Skills from "@/components/skills/Skills";
 import Process from "@/components/process/Process";
 import Contact from "@/components/contact/Contact";
 import Footer from "@/components/footer/Footer";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import CursorSpotlight from "@/components/ui/CursorSpotlight";
 
 export default function Home() {
   const { dir } = useLanguage();
 
   return (
-    <main className="relative" dir={dir}>
-      <Navigation />
-      <Hero />
-      <Marquee />
-      <About />
-      <Services />
-      <Projects />
-      <Skills />
-      <Process />
-      <Contact />
-      <Footer />
-    </main>
+    <SmoothScroll>
+      <CursorSpotlight />
+      <main className="relative" dir={dir}>
+        <Navigation />
+        <Hero />
+        <Marquee />
+        <About />
+        <Services />
+        <Projects />
+        <Skills />
+        <Process />
+        <Contact />
+        <Footer />
+      </main>
+    </SmoothScroll>
   );
 }
