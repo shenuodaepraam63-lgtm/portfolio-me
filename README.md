@@ -8,7 +8,7 @@ Premium cinematic personal portfolio website for **SHENUODA EPRAAM**, Full-Stack
 
 - **Next.js 16** (App Router)
 - **React 19** + TypeScript
-- **Tailwind CSS 4**
+- **Tailwind CSS**
 - **Framer Motion** (animations)
 - **Lucide React** (icons)
 - Bilingual (English / Arabic) with RTL support
