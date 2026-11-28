@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/lib/language-context";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function About() {
   const { t } = useLanguage();
@@ -40,6 +41,7 @@ export default function About() {
           >
             <div className="aspect-square max-w-md mx-auto relative">
               <div className="absolute inset-0 bg-gradient-to-br from-[var(--electric-blue)]/20 to-[var(--neon-violet)]/20 rounded-3xl blur-2xl" />
+              <Image src="/portrait-about.png" alt="SHENUODA EPRAAM" width={900} height={1100} className="pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-35 mix-blend-screen" />
               <div className="relative h-full rounded-3xl border border-[var(--border)] bg-[var(--surface)]/50 backdrop-blur-sm p-8 flex flex-col justify-center gap-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">

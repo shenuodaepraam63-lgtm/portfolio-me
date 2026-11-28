@@ -10,6 +10,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "SHENUODA EPRAAM | Full-Stack Web Developer",
   description:
     "Explore the portfolio of Shenuoda Epraam, a web developer building modern websites, web applications, and digital solutions.",
@@ -30,11 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "SHENUODA EPRAAM",
+    images: [{ url: "/portrait-og.png", width: 1200, height: 630, alt: "SHENUODA EPRAAM — Full-Stack Web Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "SHENUODA EPRAAM | Full-Stack Web Developer",
     description: "Turning Ideas Into Digital Reality.",
+    images: ["/portrait-og.png"],
   },
   robots: {
     index: true,

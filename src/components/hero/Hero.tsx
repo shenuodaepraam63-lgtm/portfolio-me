@@ -178,13 +178,38 @@ export default function Hero() {
             <motion.div className="portrait-depth absolute bottom-0 right-[-3%] z-10 h-[95%] w-[94%]" style={{ x: portraitX, y: portraitY, rotate: portraitRotate }}>
               <div className="portrait-glow pointer-events-none absolute inset-[12%] rounded-full" />
               <Image
+                src="/portrait-hero-tight.png"
+                alt=""
+                aria-hidden="true"
+                width={1833}
+                height={2039}
+                className="portrait-rim portrait-rim-blue absolute inset-0 h-full w-full object-contain object-bottom"
+              />
+              <Image
+                src="/portrait-hero-tight.png"
+                alt=""
+                aria-hidden="true"
+                width={1833}
+                height={2039}
+                className="portrait-rim portrait-rim-violet absolute inset-0 h-full w-full object-contain object-bottom"
+              />
+              <Image
+                src="/portrait-mobile.png"
+                alt=""
+                aria-hidden="true"
+                width={1200}
+                height={1500}
+                className="portrait-source portrait-source-mobile absolute inset-0 h-full w-full object-contain object-bottom"
+              />
+              <Image
                 src="/portrait-hero.png"
                 alt="SHENUODA EPRAAM"
                 width={2048}
                 height={2096}
                 priority
-                className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_30px_45px_rgba(0,0,0,0.58)]"
+                className="portrait-source portrait-source-desktop relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_30px_45px_rgba(0,0,0,0.58)]"
               />
+              <span className="portrait-grain pointer-events-none absolute inset-[8%] z-20" />
             </motion.div>
 
             <motion.div
