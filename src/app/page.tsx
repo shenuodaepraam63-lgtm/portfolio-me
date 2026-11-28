@@ -14,6 +14,7 @@ import Footer from "@/components/footer/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 export default function Home() {
   const { dir } = useLanguage();
@@ -22,6 +23,7 @@ export default function Home() {
     <SmoothScroll>
       <CursorSpotlight />
       <ScrollProgress />
+      <CommandPalette />
       <main className="relative" dir={dir}>
         <Navigation />
         <Hero />

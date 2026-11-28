@@ -17,19 +17,19 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "1",
-    slug: "e7ketha",
-    name: "E7ketha",
-    nameAr: "احكيها",
-    category: "Digital Publishing / Novel Platform",
-    categoryAr: "منصة نشر رقمي / روايات",
+    slug: "hob-story",
+    name: "HOB Story",
+    nameAr: "HOB Story",
+    category: "Digital Memory Experiences",
+    categoryAr: "تجارب وذكريات رقمية",
     description:
-      "A digital platform for discovering and exploring novels across different genres.",
+      "A private digital storytelling experience for memories, messages, music, and meaningful occasions.",
     descriptionAr:
-      "منصة رقمية لاكتشاف واستكشاف الروايات عبر أنواع مختلفة.",
+      "تجربة رقمية خاصة تجمع الذكريات والرسائل والموسيقى والمناسبات في حكاية واحدة.",
     technologies: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
-    liveUrl: "https://e7ketha.com/",
+    liveUrl: "https://hob-story.vercel.app/",
     status: "live",
-    image: "/images/projects/e7ketha.png",
+    image: "/images/projects/hob-story.png",
   },
   {
     id: "2",
@@ -60,6 +60,7 @@ export const projects: Project[] = [
       "متجر إلكتروني مصمم لإدارة المنتجات وتجارب العملاء والطلبات.",
     technologies: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
     status: "live",
+    liveUrl: "https://muqatshop.vercel.app/",
     image: "/images/projects/muqatshop.png",
   },
   {
@@ -70,11 +71,12 @@ export const projects: Project[] = [
     category: "Healthcare Technology",
     categoryAr: "تكنولوجيا الرعاية الصحية",
     description:
-      "A healthcare platform project focused on organizing medical digital services and information.",
+      "A medical learning ecosystem for lectures, exams, AI study tools, clinical simulations, and student planning.",
     descriptionAr:
-      "مشروع منصة رعاية صحية يركز على تنظيم الخدمات الطبية الرقمية والمعلومات.",
+      "منظومة تعليم طبي للمحاضرات والامتحانات وأدوات الذكاء الاصطناعي والمحاكاة السريرية وتنظيم الدراسة.",
     technologies: ["Next.js", "React", "TypeScript", "Supabase"],
     status: "in-development",
+    liveUrl: "https://med360-pi.vercel.app/",
     image: "/images/projects/med360.png",
   },
 ];

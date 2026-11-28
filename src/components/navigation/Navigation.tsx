@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -20,6 +20,12 @@ export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [glitch, setGlitch] = useState(false);
+  const [buildMode, setBuildMode] = useState(false);
+  const toggleLocale = useCallback(() => {
+    setGlitch(true);
+    setLocale(locale === "en" ? "ar" : "en");
+    window.setTimeout(() => setGlitch(false), 420);
+  }, [locale, setLocale]);
 
   useEffect(() => {
     const sections = navLinks.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -31,22 +37,28 @@ export default function Navigation() {
     const handleScroll = () => setScrolled(window.scrollY > 35);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    const toggleBuild = () => setBuildMode((value) => {
+      const next = !value;
+      document.documentElement.classList.toggle("build-mode", next);
+      return next;
+    });
+    const toggleLanguage = () => toggleLocale();
+    window.addEventListener("toggle-build-mode", toggleBuild);
+    window.addEventListener("toggle-language", toggleLanguage);
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("toggle-build-mode", toggleBuild);
+      window.removeEventListener("toggle-language", toggleLanguage);
     };
-  }, []);
+  }, [toggleLocale]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMobileOpen(false);
   };
 
-  const toggleLocale = () => {
-    setGlitch(true);
-    setLocale(locale === "en" ? "ar" : "en");
-    window.setTimeout(() => setGlitch(false), 420);
-  };
+  const toggleBuildMode = () => window.dispatchEvent(new CustomEvent("toggle-build-mode"));
 
   return (
     <>
@@ -68,6 +80,7 @@ export default function Navigation() {
             </div>
 
             <div className="flex items-center gap-3">
+              <button onClick={toggleBuildMode} className={`magnetic-button hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em] transition-all md:flex ${buildMode ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-200" : "border-white/10 bg-white/[.03] text-slate-400 hover:border-cyan-300/50 hover:text-white"}`} aria-label="Toggle build mode"><Terminal size={14} /> {buildMode ? "Build" : "View"}</button>
               <button onClick={toggleLocale} className="magnetic-button flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-[var(--text-secondary)] backdrop-blur-md transition-all hover:border-cyan-300/50 hover:text-white" aria-label="Switch language">
                 <Globe size={16} /><span>{locale === "en" ? "AR" : "EN"}</span>
               </button>

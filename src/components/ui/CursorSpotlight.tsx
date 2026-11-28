@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function CursorSpotlight() {
+  const [mode, setMode] = useState("");
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -14,6 +15,8 @@ export default function CursorSpotlight() {
       root.style.setProperty("--cursor-opacity", "1");
 
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(".magnetic-button");
+      const nextMode = (event.target as HTMLElement | null)?.closest(".cursor-project") ? "OPEN" : target ? "GO" : (event.target as HTMLElement | null)?.closest(".portrait-depth") ? "FOCUS" : "";
+      setMode((current) => current === nextMode ? current : nextMode);
       if (target) {
         activeMagnet = target;
         const rect = target.getBoundingClientRect();
@@ -28,6 +31,7 @@ export default function CursorSpotlight() {
       root.style.setProperty("--cursor-opacity", "0");
       if (activeMagnet) activeMagnet.style.transform = "";
       activeMagnet = null;
+      setMode("");
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -38,5 +42,5 @@ export default function CursorSpotlight() {
     };
   }, []);
 
-  return <div aria-hidden="true" className="cursor-spotlight" />;
+  return <div aria-hidden="true" className="cursor-spotlight"><span className={`cursor-mode-label ${mode ? "is-visible" : ""}`}>{mode}</span></div>;
 }

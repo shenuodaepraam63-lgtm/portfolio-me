@@ -166,6 +166,12 @@ export default function Hero() {
               <span className="h-px w-16 bg-gradient-to-r from-cyan-300/70 to-transparent" />
               <span>{signalLines[2]}</span>
             </motion.div>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={entered ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .6, delay: 1.48 }} className="system-status mt-7 w-fit">
+              <span className="system-status-dot" />
+              <span>SYSTEM ONLINE</span>
+              <i />
+              <span>AVAILABLE FOR SELECT PROJECTS</span>
+            </motion.div>
           </div>
 
           <motion.div
