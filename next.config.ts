@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [],
-    unoptimized: false,
+    unoptimized: true, // Temporary until portrait image is added
   },
 };
 
