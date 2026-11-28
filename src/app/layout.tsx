@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import { Space_Grotesk } from "next/font/google";
+import "./globals.css";
+import { LanguageProvider } from "@/lib/language-context";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "SHENUODA EPRAAM | Full-Stack Web Developer",
+  description:
+    "Explore the portfolio of Shenuoda Epraam, a web developer building modern websites, web applications, and digital solutions.",
+  keywords: [
+    "Full-Stack Developer",
+    "Web Developer",
+    "Next.js",
+    "React",
+    "Portfolio",
+    "Egypt",
+    "SHENUODA EPRAAM",
+  ],
+  authors: [{ name: "SHENUODA EPRAAM" }],
+  openGraph: {
+    title: "SHENUODA EPRAAM | Full-Stack Web Developer",
+    description:
+      "Turning Ideas Into Digital Reality. Premium portfolio of a creative full-stack web developer.",
+    type: "website",
+    locale: "en_US",
+    siteName: "SHENUODA EPRAAM",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SHENUODA EPRAAM | Full-Stack Web Developer",
+    description: "Turning Ideas Into Digital Reality.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${spaceGrotesk.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
+    </html>
+  );
+}
