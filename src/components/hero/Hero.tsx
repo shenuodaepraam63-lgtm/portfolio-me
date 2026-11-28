@@ -35,10 +35,10 @@ export default function Hero() {
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[var(--electric-blue)]/20 rounded-full blur-[120px]" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[var(--neon-violet)]/20 rounded-full blur-[120px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--deep-navy)]/40 rounded-full blur-[100px]" />
-        
+
         {/* Code brackets decoration */}
         <div className="absolute right-[5%] top-1/4 text-[12rem] font-bold text-[var(--electric-blue)]/10 select-none hidden lg:block">
-          </>
+          {"</>"}
         </div>
       </div>
 
@@ -141,9 +141,8 @@ export default function Hero() {
             className="order-1 lg:order-2 relative flex justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-md lg:max-w-lg aspect-[3/4]">
-              {/* Glow behind portrait */}
               <div className="absolute inset-0 bg-gradient-to-br from-[var(--electric-blue)]/30 via-transparent to-[var(--neon-violet)]/30 rounded-3xl blur-2xl scale-105" />
-              
+
               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src="/images/portraits/hero-portrait.png"
@@ -152,16 +151,10 @@ export default function Hero() {
                   priority
                   className="object-cover object-top"
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  onError={(e) => {
-                    // Fallback if image is missing
-                    e.currentTarget.style.display = "none";
-                  }}
                 />
-                {/* Gradient overlay at bottom */}
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[var(--bg-primary)] to-transparent" />
               </div>
 
-              {/* Decorative elements */}
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border border-[var(--electric-blue)]/30 rounded-xl" />
               <div className="absolute -top-4 -right-4 w-16 h-16 border border-[var(--neon-violet)]/30 rounded-xl" />
             </div>
