@@ -17,6 +17,9 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
+  verification: {
+    google: "5V2gSUjghaDlA8mED_PUqHsMQwxi3cnyvYEC_nkwkLA",
+  },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "SHENUODA EPRAAM | Full-Stack Web Developer",
   description:
